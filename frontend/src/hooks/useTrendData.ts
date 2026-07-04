@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { db, collection, query, orderBy, onSnapshot } from '../lib/firebase';
+import { db, collection, query, orderBy, limit, onSnapshot } from '../lib/firebase';
 import type { HistoryEntry } from '../types';
 
 const SPORTS = ['basketball', 'squash', 'aoe', 'pingpong'];
@@ -32,6 +32,7 @@ function useAllHistory(): HistoryEntry[] {
       const q = query(
         collection(db, 'scores', sport, 'history'),
         orderBy('timestamp', 'asc'),
+        limit(500),
       );
       return onSnapshot(q, snap => {
         buckets[sport] = snap.docs.map(d => ({ id: d.id, ...d.data() } as HistoryEntry));
