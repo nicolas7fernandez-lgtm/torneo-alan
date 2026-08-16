@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useBasketball, useSquash, useAoe, usePingPong, useTodayActivity } from '../hooks/useScores';
+import { useBasketball, useSquash, useAoe, usePingPong, useMecca, useTodayActivity } from '../hooks/useScores';
 import type { SportSummary } from '../hooks/useScores';
 import TrendChart from './TrendChart';
 import Quejas from './Quejas';
@@ -57,6 +57,7 @@ export default function Home() {
   const squash = useSquash();
   const aoe = useAoe();
   const pp = usePingPong();
+  const mecca = useMecca();
   const todayActivity = useTodayActivity();
   const [, setTick] = useState(0);
 
@@ -70,6 +71,7 @@ export default function Home() {
     { nico: squash.torneos.nico,       alan: squash.torneos.alan },
     { nico: aoe.torneos.nico,          alan: aoe.torneos.alan },
     { nico: pp.fechas.nico,            alan: pp.fechas.alan },
+    { nico: mecca.torneos.nico,        alan: mecca.torneos.alan },
   ];
 
   const nicoWins = sports.filter(s => s.nico > s.alan).length;
@@ -129,6 +131,7 @@ export default function Home() {
       <SportCard emoji="🎾" name="Squash"          nicoScore={squash.torneos.nico}       alanScore={squash.torneos.alan}       subtitle="torneos" />
       <SportCard emoji="⚔️" name="Age of Empires"  nicoScore={aoe.torneos.nico}          alanScore={aoe.torneos.alan}          subtitle={`torneos · ${aoe.fechas.nico}—${aoe.fechas.alan} fechas`} />
       <SportCard emoji="🏓" name="Ping Pong"       nicoScore={pp.fechas.nico}            alanScore={pp.fechas.alan}            subtitle="fechas" />
+      <SportCard emoji="🦎" name="Mecca Chameleon" nicoScore={mecca.torneos.nico}        alanScore={mecca.torneos.alan}        subtitle={`torneos · ${mecca.fechas.nico}—${mecca.fechas.alan} partidas`} />
 
       <Quejas />
     </div>

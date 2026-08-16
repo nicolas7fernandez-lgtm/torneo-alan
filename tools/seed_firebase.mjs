@@ -51,6 +51,10 @@ const INITIAL_DATA = {
   pingpong: {
     fechas: { nico: 5, alan: 3 },
   },
+  mecca: {
+    fechas: { nico: 0, alan: 0 },
+    torneos: { nico: 0, alan: 0 },
+  },
 };
 
 async function seed() {

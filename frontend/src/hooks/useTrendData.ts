@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { db, collection, query, orderBy, limit, onSnapshot } from '../lib/firebase';
 import type { HistoryEntry } from '../types';
 
-const SPORTS = ['basketball', 'squash', 'aoe', 'pingpong'];
+const SPORTS = ['basketball', 'squash', 'aoe', 'pingpong', 'mecca'];
 
 function dayKey(seconds: number): string {
   const d = new Date(seconds * 1000);

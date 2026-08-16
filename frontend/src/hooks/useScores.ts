@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { db, doc, onSnapshot, collection, query, orderBy, limit } from '../lib/firebase';
-import type { BasketballData, SquashData, AoeData, PingPongData, HistoryEntry } from '../types';
+import type { BasketballData, SquashData, AoeData, PingPongData, MeccaData, HistoryEntry } from '../types';
 
 const DEFAULTS = {
   basketball: {
@@ -11,6 +11,7 @@ const DEFAULTS = {
   squash: { fechas: { nico: 2, alan: 1 }, torneos: { nico: 0, alan: 0 } } as SquashData,
   aoe: { fechas: { nico: 38, alan: 36 }, torneos: { nico: 1, alan: 0 } } as AoeData,
   pingpong: { fechas: { nico: 5, alan: 3 } } as PingPongData,
+  mecca: { fechas: { nico: 0, alan: 0 }, torneos: { nico: 0, alan: 0 } } as MeccaData,
 };
 
 export function useBasketball() {
@@ -53,11 +54,22 @@ export function usePingPong() {
   return data;
 }
 
+export function useMecca() {
+  const [data, setData] = useState<MeccaData>(DEFAULTS.mecca);
+  useEffect(() => {
+    return onSnapshot(doc(db, 'scores', 'mecca'), (snap) => {
+      if (snap.exists()) setData(snap.data() as MeccaData);
+    });
+  }, []);
+  return data;
+}
+
 const SPORT_LABELS: Record<string, { label: string; emoji: string }> = {
   basketball: { label: 'Básquet',       emoji: '🏀' },
   squash:     { label: 'Squash',         emoji: '🎾' },
   aoe:        { label: 'Age of Empires', emoji: '⚔️' },
   pingpong:   { label: 'Ping Pong',      emoji: '🏓' },
+  mecca:      { label: 'Mecca Chameleon', emoji: '🦎' },
 };
 
 export interface SportSummary {
@@ -73,7 +85,7 @@ export function useTodayActivity(): SportSummary[] {
   const [summaries, setSummaries] = useState<SportSummary[]>([]);
 
   useEffect(() => {
-    const sports = ['basketball', 'squash', 'aoe', 'pingpong'];
+    const sports = ['basketball', 'squash', 'aoe', 'pingpong', 'mecca'];
     const buckets: Record<string, HistoryEntry[]> = {};
 
     const rebuild = () => {

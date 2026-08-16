@@ -5,6 +5,7 @@ import Basketball from './components/Basketball';
 import Squash from './components/Squash';
 import AgeOfEmpires from './components/AgeOfEmpires';
 import PingPong from './components/PingPong';
+import MeccaChameleon from './components/MeccaChameleon';
 import NamePrompt from './components/NamePrompt';
 import SplashScreen from './components/SplashScreen';
 import PlayerSelect from './components/PlayerSelect';
@@ -17,6 +18,7 @@ const VIEWS: Record<Sport, React.ReactElement> = {
   squash: <Squash />,
   aoe: <AgeOfEmpires />,
   pingpong: <PingPong />,
+  mecca: <MeccaChameleon />,
 };
 
 export default function App() {

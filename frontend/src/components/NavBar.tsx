@@ -11,6 +11,7 @@ const TABS: { id: Sport; label: string; emoji: string }[] = [
   { id: 'squash', label: 'Squash', emoji: '🎾' },
   { id: 'basketball', label: 'Básquet', emoji: '🏀' },
   { id: 'pingpong', label: 'Ping Pong', emoji: '🏓' },
+  { id: 'mecca', label: 'Mecca', emoji: '🦎' },
 ];
 
 export default function NavBar({ active, onChange }: Props) {
@@ -31,7 +32,7 @@ export default function NavBar({ active, onChange }: Props) {
             }`}
           >
             <span className="text-xl leading-none">{tab.emoji}</span>
-            <span className="text-[9px] font-medium">{tab.label}</span>
+            <span className="text-[9px] font-medium whitespace-nowrap">{tab.label}</span>
           </button>
         ))}
       </div>

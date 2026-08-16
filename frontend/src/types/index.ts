@@ -28,14 +28,20 @@ export interface PingPongData {
   fechas: PlayerScore;
 }
 
+export interface MeccaData {
+  fechas: PlayerScore;
+  torneos: PlayerScore;
+}
+
 export interface AllScores {
   basketball: BasketballData;
   squash: SquashData;
   aoe: AoeData;
   pingpong: PingPongData;
+  mecca: MeccaData;
 }
 
-export type Sport = 'home' | 'basketball' | 'squash' | 'aoe' | 'pingpong';
+export type Sport = 'home' | 'basketball' | 'squash' | 'aoe' | 'pingpong' | 'mecca';
 export type Player = 'nico' | 'alan';
 
 export interface HistoryEntry {

@@ -18,13 +18,15 @@ Web app for Nico and Alan to track tournament scores across 4 sports in real tim
 | Squash | 1 per match won | — | Only fechas |
 | Age of Empires | 1 per match won | 50 fecha points | Cycle counter resets per torneo won |
 | Ping Pong | 1 per match won | — | Only fechas for now |
+| Mecca Chameleon | 1 per match won | 50 fecha points | First to 50 wins the torneo point; both counters reset |
 
 ## Firestore structure
-Collection `scores` with 4 documents:
+Collection `scores` with 5 documents:
 - `basketball` → `torneosPrevios`, `torneoActual`, `fechaActual`
 - `squash` → `fechas`
 - `aoe` → `fechas`, `torneos`
 - `pingpong` → `fechas`
+- `mecca` → `fechas`, `torneos` (self-creating on first write, no seed needed)
 
 ## Key files
 - `frontend/src/components/` — one component per sport + NavBar
