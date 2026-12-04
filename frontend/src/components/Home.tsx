@@ -3,6 +3,7 @@ import { useBasketball, useSquash, useAoe, usePingPong, useMecca, useTodayActivi
 import type { SportSummary } from '../hooks/useScores';
 import TrendChart from './TrendChart';
 import Quejas from './Quejas';
+import TorneoPoints from './TorneoPoints';
 
 function formatNet(net: number): string {
   if (net > 0) return `+${net}`;
@@ -70,9 +71,14 @@ export default function Home() {
     { nico: bball.torneosPrevios.nico, alan: bball.torneosPrevios.alan },
     { nico: squash.torneos.nico,       alan: squash.torneos.alan },
     { nico: aoe.torneos.nico,          alan: aoe.torneos.alan },
-    { nico: pp.fechas.nico,            alan: pp.fechas.alan },
+    { nico: pp.torneos.nico,           alan: pp.torneos.alan },
     { nico: mecca.torneos.nico,        alan: mecca.torneos.alan },
   ];
+
+  const torneoTotals = {
+    nico: sports.reduce((sum, s) => sum + s.nico, 0),
+    alan: sports.reduce((sum, s) => sum + s.alan, 0),
+  };
 
   const nicoWins = sports.filter(s => s.nico > s.alan).length;
   const alanWins = sports.filter(s => s.alan > s.nico).length;
@@ -122,6 +128,8 @@ export default function Home() {
         )}
       </div>
 
+      <TorneoPoints totals={torneoTotals} />
+
       <TrendChart />
 
       {/* Sport breakdown */}
@@ -130,7 +138,7 @@ export default function Home() {
       <SportCard emoji="🏀" name="Básquet"        nicoScore={bball.torneosPrevios.nico} alanScore={bball.torneosPrevios.alan} subtitle="torneos" />
       <SportCard emoji="🎾" name="Squash"          nicoScore={squash.torneos.nico}       alanScore={squash.torneos.alan}       subtitle="torneos" />
       <SportCard emoji="⚔️" name="Age of Empires"  nicoScore={aoe.torneos.nico}          alanScore={aoe.torneos.alan}          subtitle={`torneos · ${aoe.fechas.nico}—${aoe.fechas.alan} fechas`} />
-      <SportCard emoji="🏓" name="Ping Pong"       nicoScore={pp.fechas.nico}            alanScore={pp.fechas.alan}            subtitle="fechas" />
+      <SportCard emoji="🏓" name="Ping Pong"       nicoScore={pp.torneos.nico}           alanScore={pp.torneos.alan}           subtitle={`torneos · ${pp.fechas.nico}—${pp.fechas.alan} fechas`} />
       <SportCard emoji="🦎" name="Mecca Chameleon" nicoScore={mecca.torneos.nico}        alanScore={mecca.torneos.alan}        subtitle={`torneos · ${mecca.fechas.nico}—${mecca.fechas.alan} partidas`} />
 
       <Quejas />

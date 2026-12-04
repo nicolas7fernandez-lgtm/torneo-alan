@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { db, doc, onSnapshot, collection, query, orderBy, limit } from '../lib/firebase';
-import type { BasketballData, SquashData, AoeData, PingPongData, MeccaData, HistoryEntry } from '../types';
+import type { BasketballData, SquashData, AoeData, PingPongData, MeccaData, CanjesData, HistoryEntry } from '../types';
 
 const DEFAULTS = {
   basketball: {
@@ -10,8 +10,9 @@ const DEFAULTS = {
   } as BasketballData,
   squash: { fechas: { nico: 2, alan: 1 }, torneos: { nico: 0, alan: 0 } } as SquashData,
   aoe: { fechas: { nico: 38, alan: 36 }, torneos: { nico: 1, alan: 0 } } as AoeData,
-  pingpong: { fechas: { nico: 5, alan: 3 } } as PingPongData,
+  pingpong: { fechas: { nico: 0, alan: 0 }, torneos: { nico: 0, alan: 0 } } as PingPongData,
   mecca: { fechas: { nico: 0, alan: 0 }, torneos: { nico: 0, alan: 0 } } as MeccaData,
+  canjes: { nico: 0, alan: 0 } as CanjesData,
 };
 
 export function useBasketball() {
@@ -48,7 +49,7 @@ export function usePingPong() {
   const [data, setData] = useState<PingPongData>(DEFAULTS.pingpong);
   useEffect(() => {
     return onSnapshot(doc(db, 'scores', 'pingpong'), (snap) => {
-      if (snap.exists()) setData(snap.data() as PingPongData);
+      if (snap.exists()) setData({ ...DEFAULTS.pingpong, ...(snap.data() as Partial<PingPongData>) });
     });
   }, []);
   return data;
@@ -59,6 +60,16 @@ export function useMecca() {
   useEffect(() => {
     return onSnapshot(doc(db, 'scores', 'mecca'), (snap) => {
       if (snap.exists()) setData(snap.data() as MeccaData);
+    });
+  }, []);
+  return data;
+}
+
+export function useCanjes() {
+  const [data, setData] = useState<CanjesData>(DEFAULTS.canjes);
+  useEffect(() => {
+    return onSnapshot(doc(db, 'scores', 'canjes'), (snap) => {
+      if (snap.exists()) setData({ ...DEFAULTS.canjes, ...(snap.data() as Partial<CanjesData>) });
     });
   }, []);
   return data;

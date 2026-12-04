@@ -44,13 +44,6 @@ async function removeFecha(player: Player, data: ReturnType<typeof useBasketball
   await logHistory('basketball', `-1 fecha para ${player}`);
 }
 
-async function canjear(player: Player, data: ReturnType<typeof useBasketball>) {
-  const key = player === 'nico' ? 'nicoCanjados' : 'alanCanjados';
-  if (data.torneosPrevios[player] - data.torneosPrevios[key] <= 0) return;
-  await updateDoc(doc(db, 'scores', 'basketball'), { [`torneosPrevios.${key}`]: data.torneosPrevios[key] + 1 });
-  await logHistory('basketball', `canjeó torneo de ${player}`);
-}
-
 function PlusMinusRow({ onPlus, onMinus, labelPlus, labelMinus, plusClass }: {
   onPlus: () => void; onMinus: () => void; labelPlus: string; labelMinus: string; plusClass: string;
 }) {
@@ -67,8 +60,6 @@ function PlusMinusRow({ onPlus, onMinus, labelPlus, labelMinus, plusClass }: {
 export default function Basketball() {
   const data = useBasketball();
   const tp = data.torneosPrevios;
-  const nicoUnclaimed = tp.nico - tp.nicoCanjados;
-  const alanUnclaimed = tp.alan - tp.alanCanjados;
 
   return (
     <div className="space-y-4 p-4">
@@ -80,15 +71,11 @@ export default function Basketball() {
           <div className="text-center">
             <div className="text-4xl font-black text-violet-300 drop-shadow">{tp.nico}</div>
             <div className="text-xs text-gray-300">Nico</div>
-            {tp.nicoCanjados > 0 && <div className="text-xs text-violet-400">{tp.nicoCanjados} canjeados</div>}
-            {nicoUnclaimed > 0 && <button onClick={() => canjear('nico', data)} className="mt-1 text-xs bg-violet-900/60 text-violet-300 px-2 py-0.5 rounded-full border border-violet-700/40">Canjear</button>}
           </div>
           <div className="text-white/20 text-2xl">—</div>
           <div className="text-center">
             <div className="text-4xl font-black text-sky-300 drop-shadow">{tp.alan}</div>
             <div className="text-xs text-gray-300">Alan</div>
-            {tp.alanCanjados > 0 && <div className="text-xs text-sky-400">{tp.alanCanjados} canjeados</div>}
-            {alanUnclaimed > 0 && <button onClick={() => canjear('alan', data)} className="mt-1 text-xs bg-sky-900/60 text-sky-300 px-2 py-0.5 rounded-full border border-sky-700/40">Canjear</button>}
           </div>
         </div>
       </div>

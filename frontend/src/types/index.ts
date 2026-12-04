@@ -26,7 +26,11 @@ export interface AoeData {
 
 export interface PingPongData {
   fechas: PlayerScore;
+  torneos: PlayerScore;
 }
+
+/** Torneo points each player has spent (canjeado). Totals are never lowered. */
+export type CanjesData = PlayerScore;
 
 export interface MeccaData {
   fechas: PlayerScore;

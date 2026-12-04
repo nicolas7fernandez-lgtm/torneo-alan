@@ -33,13 +33,6 @@ async function removePoint(player: Player, data: ReturnType<typeof useMecca>) {
   await logHistory('mecca', `-1 fecha para ${player}`);
 }
 
-async function removeTorneo(player: Player, data: ReturnType<typeof useMecca>) {
-  if (data.torneos[player] <= 0) return;
-  const newTorneos = { ...data.torneos, [player]: data.torneos[player] - 1 };
-  await setDoc(doc(db, 'scores', 'mecca'), { torneos: newTorneos }, { merge: true });
-  await logHistory('mecca', `-1 torneo para ${player}`);
-}
-
 export default function MeccaChameleon() {
   const data = useMecca();
 
@@ -59,10 +52,6 @@ export default function MeccaChameleon() {
             <div className="text-5xl font-black text-sky-300 drop-shadow">{data.torneos.alan}</div>
             <div className="text-xs text-gray-300">Alan</div>
           </div>
-        </div>
-        <div className="flex gap-3 pt-1">
-          <button onClick={() => removeTorneo('nico', data)} className="flex-1 py-2 rounded-xl text-gray-300 text-sm bg-black/40 border border-white/10 active:bg-black/60 active:scale-95 transition-transform">−1 torneo Nico</button>
-          <button onClick={() => removeTorneo('alan', data)} className="flex-1 py-2 rounded-xl text-gray-300 text-sm bg-black/40 border border-white/10 active:bg-black/60 active:scale-95 transition-transform">−1 torneo Alan</button>
         </div>
       </div>
 
